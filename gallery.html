@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooking Flipbook Gallery</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #F7E1C5;
+      color: #7C4B2D;
+    }
+
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: #E2B07F;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      box-shadow: 0 2px 10px rgba(124,75,45,0.3);
+      z-index: 100;
+    }
+    nav a {
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      color: #7C4B2D;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background: #F7E1C5;
+    }
+
+   
+    header {
+      text-align: center;
+      padding: 90px 20px 70px;
+      background: url('https://i.pinimg.com/originals/12/b0/e6/12b0e6ff68c3f1eb2fe76578ca7f70d6.gif') center/cover no-repeat;
+      box-shadow: inset 0 0 0 1000px rgba(247,225,197,0.65);
+      border-bottom: 5px solid #E2B07F;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+    header p {
+      font-size: 1.2rem;
+    }
+
+    .divider {
+      margin: 20px 0;
+      letter-spacing: 8px;
+      color: #C58A59;
+    }
+
+
+    .flipbook-container {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .flipbook {
+      overflow: hidden;
+      width: 100%;
+      height: 380px;
+    }
+
+    .flipbook-inner {
+      display: flex;
+      height: 100%;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .flipbook-page {
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(124,75,45,0.25);
+      padding: 30px;
+      margin: 0 10px;
+      animation: fadeUp 0.8s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .image-box {
+      width: 30%;
+      text-align: center;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: transform 0.35s;
+    }
+
+    .image-box img:hover {
+      transform: scale(1.1);
+    }
+
+    .image-box p {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #C58A59;
+      letter-spacing: 1px;
+    }
+
+    .image-box p::before {
+      content: "❥ ";
+    }
+
+
+    .flipbook-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #E2B07F;
+      color: #fff;
+      font-size: 26px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .flipbook-button:hover {
+      background: #C58A59;
+      transform: translateY(-50%) scale(1.15);
+    }
+
+    .flipbook-button-left { left: -12px; }
+    .flipbook-button-right { right: -12px; }
+
+
+    footer {
+      background: #E2B07F;
+      text-align: center;
+      padding: 30px;
+      margin-top: 90px;
+    }
+
+    footer p {
+      margin: 6px 0;
+      letter-spacing: 1px;
+    }
+
+
+    @media (max-width: 768px) {
+      .flipbook-page {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .image-box {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="aboutme.html">About Me</a>
+    <a href="blog.html">Blog</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="cooking.html">Cooking</a>
+  </nav>
+
+  <header>
+    <h1>Cooking Gallery</h1>
+    <p>Moments of joy and creativity in the kitchen</p>
+    <div class="divider">♡ ♥ ♡</div>
+  </header>
+
+  <section class="flipbook-container">
+    <div class="flipbook">
+      <div class="flipbook-inner" id="flipbook-inner"></div>
+
+      <button class="flipbook-button flipbook-button-left" onclick="flipLeft()">&#10094;</button>
+      <button class="flipbook-button flipbook-button-right" onclick="flipRight()">&#10095;</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 My Hobby Website</p>
+    <p>Made with ❣ ❦ ❧ and love</p>
+  </footer>
+
+  <script>
+    const images = [
+      { src: "https://i.pinimg.com/originals/98/a8/f6/98a8f686c3fcae5c2bccf1556958e421.gif", text: "Boiling ramen noodles" },
+      { src: "https://i.pinimg.com/originals/d8/42/60/d842607094190b033537e36abf2fdc67.gif", text: "Beat eggs" },
+      { src: "https://i.pinimg.com/originals/14/6d/3e/146d3e03455c893e1c3ad4b373a95154.gif", text: "Cutting vegetables" },
+      { src: "https://i.pinimg.com/originals/5d/7e/c9/5d7ec9502c69810c121df277dc93affb.gif", text: "Curry Rice" },
+      { src: "https://i.pinimg.com/originals/f8/46/11/f846110ace69e35b633cb55989341ab2.gif", text: "Breakfast" },
+      { src: "https://i.pinimg.com/originals/4e/28/9d/4e289dc2f3de0b4870263a3205dae62e.gif", text: "Fry eggs" }
+    ];
+
+    const flipbookInner = document.getElementById("flipbook-inner");
+    const perPage = 3;
+    let page = 0;
+
+    function buildFlipbook() {
+      const totalPages = Math.ceil(images.length / perPage);
+
+      for (let p = 0; p < totalPages; p++) {
+        const pageDiv = document.createElement("div");
+        pageDiv.className = "flipbook-page";
+
+        for (let i = 0; i < perPage; i++) {
+          const index = p * perPage + i;
+          if (index < images.length) {
+            const box = document.createElement("div");
+            box.className = "image-box";
+
+            const img = document.createElement("img");
+            img.src = images[index].src;
+
+            const caption = document.createElement("p");
+            caption.textContent = images[index].text;
+
+            box.appendChild(img);
+            box.appendChild(caption);
+            pageDiv.appendChild(box);
+          }
+        }
+        flipbookInner.appendChild(pageDiv);
+      }
+    }
+
+    function updateFlipbook() {
+      flipbookInner.style.transform = `translateX(-${page * 100}%)`;
+    }
+
+    function flipRight() {
+      const totalPages = Math.ceil(images.length / perPage);
+      if (page < totalPages - 1) {
+        page++;
+        updateFlipbook();
+      }
+    }
+
+    function flipLeft() {
+      if (page > 0) {
+        page--;
+        updateFlipbook();
+      }
+    }
+
+    buildFlipbook();
+    updateFlipbook();
+  </script>
+
+</body>
+</html>

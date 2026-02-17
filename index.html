@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooking - My Hobby</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #F7E1C5;
+      color: #7C4B2D;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: #7C4B2D;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: #E2B07F;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      box-shadow: 0 4px 12px rgba(124,75,45,0.3);
+      z-index: 100;
+    }
+
+    nav a {
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #F7E1C5;
+      box-shadow: 0 4px 10px rgba(124,75,45,0.25);
+    }
+
+    /* GAME NAV BUTTON */
+    .game-nav {
+      background: #F7E1C5;
+      border-radius: 12px;
+    }
+
+    header {
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: url('https://i.pinimg.com/originals/78/4d/35/784d35239ba5ca5d2a32c3ae0f4627df.gif') center/cover no-repeat;
+      box-shadow: inset 0 0 0 1000px rgba(247,225,197,0.7);
+      border-bottom: 6px solid #E2B07F;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 0 20px;
+      text-align: center;
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+      color: #C58A59;
+    }
+
+    .divider {
+      margin: 18px 0 30px;
+      letter-spacing: 12px;
+      color: #E2B07F;
+    }
+
+    #cooking p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.05rem;
+    }
+
+    .highlight {
+      margin-top: 25px;
+      background: #fff;
+      padding: 22px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(124,75,45,0.18);
+      font-style: italic;
+    }
+
+    .recipes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .recipe-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 12px 28px rgba(124,75,45,0.18);
+      transition: 0.35s;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(124,75,45,0.28);
+    }
+
+    .recipe-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: #C58A59;
+      margin-bottom: 12px;
+    }
+
+    .recipe-card h3::before {
+      content: "❥ ";
+    }
+
+    .tips-list {
+      max-width: 650px;
+      margin: auto;
+      list-style: none;
+      padding: 0;
+    }
+
+    .tips-list li {
+      background: #fff;
+      margin-bottom: 14px;
+      padding: 16px 22px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(124,75,45,0.18);
+    }
+
+    .testimonials {
+      max-width: 700px;
+      margin: auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    .testimonial {
+      background: #fff;
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: 0 8px 22px rgba(124,75,45,0.18);
+      font-style: italic;
+    }
+
+    .newsletter {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter input {
+      padding: 14px;
+      width: 260px;
+      border-radius: 30px;
+      border: none;
+      outline: none;
+    }
+
+    .newsletter button {
+      padding: 14px 28px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(135deg, #E2B07F, #C58A59);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(124,75,45,0.35);
+    }
+
+    .carousel img {
+      width: 280px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin: 12px;
+      box-shadow: 0 8px 22px rgba(124,75,45,0.25);
+      transition: 0.35s;
+    }
+
+    .carousel img:hover {
+      transform: scale(1.08);
+    }
+
+   
+    .game-section {
+      text-align: center;
+      margin: 100px auto 60px;
+    }
+
+    .game-btn {
+      display: inline-block;
+      padding: 20px 45px;
+      font-size: 20px;
+      font-weight: 600;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #E2B07F, #C58A59);
+      color: white;
+      box-shadow: 0 12px 30px rgba(124,75,45,0.35);
+      transition: 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-btn:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 20px 45px rgba(124,75,45,0.45);
+    }
+
+    .game-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,255,255,0.25);
+      transform: skewX(-25deg);
+      transition: 0.6s;
+    }
+
+    .game-btn:hover::after {
+      left: 120%;
+    }
+
+    footer {
+      background: #E2B07F;
+      text-align: center;
+      padding: 30px;
+      margin-top: 80px;
+    }
+
+    footer p {
+      margin: 6px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="aboutme.html">About Me</a>
+    <a href="blog.html">Blog</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="cooking.html">Cooking</a>
+    <a href="game.html" class="game-nav">Game</a>
+  </nav>
+
+  <header>
+    <h1>Cooking - My Hobby</h1>
+    <p>Whisking, chopping, and creating happiness</p>
+  </header>
+
+  <section id="cooking">
+    <h2>About Cooking</h2>
+    <div class="divider">♡ ♥ ♡</div>
+    <p>
+      Baking and cooking are not just about making food; they are a creative journey.
+      Cooking helps me relax, learn patience, and express myself through flavors.
+    </p>
+    <div class="highlight">
+      “Cooking is where my heart feels calm and creative.”
+    </div>
+  </section>
+
+  <section>
+    <h2>My Favorite Recipes</h2>
+    <div class="divider">❥ ❥ ❥</div>
+    <div class="recipes">
+      <div class="recipe-card">
+        <h3>Shrimp Fried Rice</h3>
+        <p>Quick, savory, and comforting.</p>
+      </div>
+      <div class="recipe-card">
+        <h3>Classic Pancakes</h3>
+        <p>Soft, fluffy, and perfect for mornings.</p>
+      </div>
+      <div class="recipe-card">
+        <h3>Chocolate Chip Cookies</h3>
+        <p>Chewy cookies filled with chocolate joy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-section">
+    <h2>Play My Cooking Game </h2>
+    <div class="divider">❥ ❥ ❥</div>
+    <a href="game.html" class="game-btn">Play Dream Bakery Game </a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 My Hobby Website</p>
+    <p>Made with ❥ ❦ ❧ passion for cooking</p>
+  </footer>
+
+</body>
+</html>

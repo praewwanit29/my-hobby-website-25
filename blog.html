@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog - My Cooking Journey</title>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #F7E1C5;
+      color: #7C4B2D;
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: #E2B07F;
+      box-shadow: 0 2px 10px rgba(124,75,45,0.3);
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      z-index: 100;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      color: #7C4B2D;          
+    }
+
+    nav a:hover {
+      background: #F7E1C5;
+      box-shadow: 0 4px 10px rgba(124,75,45,0.25);
+    }
+
+    
+    header {
+      background: url('https://i.pinimg.com/originals/35/ef/18/35ef18eaf84e24bca409482d8869ae4c.gif') center/cover no-repeat;
+      text-align: center;
+      padding: 95px 20px 75px;
+      font-family: 'Playfair Display', serif;
+      border-bottom: 5px solid #E2B07F;
+      box-shadow: inset 0 0 0 1000px rgba(247,225,197,0.65);
+    }
+
+    header h1 {
+      font-size: 3.2rem;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    }
+
+    header p {
+      font-size: 1.2rem;
+    }
+
+    .heart-divider {
+      margin-top: 20px;
+      letter-spacing: 12px;
+      color: #C58A59;
+    }
+
+    #blog-posts {
+      max-width: 1100px;
+      margin: 70px auto;
+      padding: 0 20px;
+    }
+
+    #blog-posts h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2.4rem;
+      font-family: 'Playfair Display', serif;
+      color: #C58A59;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-bottom: 55px;
+      font-style: italic;
+    }
+
+    article.post {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 55px;
+      padding: 28px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(124,75,45,0.18);
+      transition: 0.35s;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 0.9s ease forwards;
+      position: relative;
+    }
+
+    article.post::before {
+      content: "❥";
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      color: #E2B07F;
+      font-size: 1.2rem;
+    }
+
+    article.post:nth-of-type(1) { animation-delay: 0.1s; }
+    article.post:nth-of-type(2) { animation-delay: 0.3s; }
+    article.post:nth-of-type(3) { animation-delay: 0.5s; }
+
+    article.post:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 22px 45px rgba(124,75,45,0.28);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .post-image {
+      flex: 0 0 270px;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .post-image img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .post-image img:hover {
+      transform: scale(1.1);
+    }
+
+    .post-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tag {
+      background: #F7E1C5;
+      color: #7C4B2D;
+      font-size: 0.8rem;
+      padding: 6px 16px;
+      border-radius: 30px;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+
+    .post h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin: 6px 0 10px;
+      color: #C58A59;
+    }
+
+    .post-meta {
+      font-size: 0.9rem;
+      color: #B07A50;
+      margin-bottom: 14px;
+    }
+
+    .post-excerpt {
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .read-more {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #E2B07F, #C58A59);
+      color: #fff;
+      padding: 10px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .read-more:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(124,75,45,0.35);
+    }
+
+
+    footer {
+      background: #E2B07F;
+      text-align: center;
+      padding: 32px;
+      margin-top: 80px;
+    }
+
+    footer p {
+      margin: 6px 0;
+      color: #7C4B2D;
+    }
+
+    @media (max-width: 900px) {
+      article.post {
+        flex-direction: column;
+        align-items: center;
+      }
+      .post-image {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="aboutme.html">About Me</a>
+    <a href="blog.html">Blog</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="cooking.html">Cooking</a>
+  </nav>
+
+  <header>
+    <h1>Welcome to My Cooking Blog</h1>
+    <p>Where flavor and creativity meet in the kitchen</p>
+    <div class="heart-divider">♡ ♥ ♡</div>
+  </header>
+
+  <section id="blog-posts">
+    <h2>Latest Cooking Stories</h2>
+    <p class="subtitle">Small moments, big passion ❦</p>
+
+    <article class="post">
+      <div class="post-image">
+        <img src="https://i.pinimg.com/originals/0c/ec/d4/0cecd418a823a2702cf7e99fb19057dc.gif">
+      </div>
+      <div class="post-content">
+        <span class="tag">Stir Fry</span>
+        <h3>Food Tossing in a Hot Pot</h3>
+        <p class="post-meta">July 10, 2025</p>
+        <p class="post-excerpt">
+          Heat the pan, add oil, and toss ingredients quickly to keep them crisp and full of flavor.
+        </p>
+        <a href="post-hot-pot.html" class="read-more">Read More ❥</a>
+
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="post-image">
+        <img src="https://i.pinimg.com/originals/48/15/a3/4815a391cdf78da866f00567c1383907.gif">
+      </div>
+      <div class="post-content">
+        <span class="tag">Bacon</span>
+        <h3>Fry the Bacon on a Pan</h3>
+        <p class="post-meta">July 15, 2025</p>
+        <p class="post-excerpt">
+          Crispy edges, rich aroma, and perfect texture — pan-fried bacon never disappoints.
+        </p>
+        <a href="Fry the Bacon on a Pan.html" class="read-more">Read More ❥</a>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="post-image">
+        <img src="https://i.pinimg.com/originals/84/c7/47/84c74759a690af8199cf82cf949f1f75.gif">
+      </div>
+      <div class="post-content">
+        <span class="tag">Rice Dish</span>
+        <h3>Shrimp Fried Rice</h3>
+        <p class="post-meta">August 5, 2025</p>
+        <p class="post-excerpt">
+          Shrimp, rice, veggies, and egg stir-fried together — simple, comforting, and delicious.
+        </p>
+        <a href="Shrimp Fried Rice.html" class="read-more">Read More ❥</a>
+      </div>
+    </article>
+
+  </section>
+
+  <footer>
+    <p>&copy; 2026 My Cooking Website</p>
+    <p>Made with ❥ ❦ ❧ passion for cooking</p>
+  </footer>
+
+</body>
+</html>

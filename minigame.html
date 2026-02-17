@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ice Cream Shop Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#F7E1C5,#F3D2B5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.app{
+  width:390px;
+  height:800px;
+  background:white;
+  border-radius:40px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.3);
+  padding:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+h1{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  color:#C58A59;
+}
+
+.stats{
+  display:flex;
+  justify-content:space-between;
+  font-weight:600;
+  margin:10px 0;
+}
+
+.customer{
+  position:absolute;
+  left:-120px;
+  top:130px;
+  width:90px;
+  height:150px;
+  transition:1s;
+}
+
+.head{
+  width:60px;
+  height:60px;
+  background:#f5c6a5;
+  border-radius:50%;
+  margin:0 auto;
+}
+
+.body{
+  width:70px;
+  height:80px;
+  background:#C58A59;
+  border-radius:20px;
+  margin:5px auto;
+}
+
+.speech{
+  position:absolute;
+  top:90px;
+  left:110px;
+  background:white;
+  padding:10px 15px;
+  border-radius:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.15);
+  font-size:13px;
+  min-width:120px;
+}
+
+.order{
+  margin-top:110px;
+  text-align:center;
+  font-weight:600;
+}
+
+.timerBar{
+  height:6px;
+  background:#eee;
+  border-radius:10px;
+  margin:10px 0;
+  overflow:hidden;
+}
+
+.timerFill{
+  height:100%;
+  width:100%;
+  background:#C58A59;
+  transition:0.1s linear;
+}
+
+.cup{
+  width:120px;
+  height:200px;
+  margin:20px auto;
+  position:relative;
+}
+
+.cone{
+  width:0;
+  height:0;
+  border-left:60px solid transparent;
+  border-right:60px solid transparent;
+  border-top:120px solid #D9A066;
+  position:absolute;
+  bottom:0;
+}
+
+.scoop{
+  width:90px;
+  height:55px;
+  border-radius:50%;
+  position:absolute;
+  left:15px;
+  animation:drop 0.3s ease;
+}
+
+@keyframes drop{
+  from{transform:translateY(-20px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+.menu{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.menu button{
+  border:none;
+  padding:10px 15px;
+  border-radius:20px;
+  background:#F7E1C5;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.menu button:hover{
+  transform:scale(1.1);
+}
+
+.cashBtn{
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#C58A59;
+  color:white;
+  cursor:pointer;
+  width:100%;
+}
+
+#message{
+  text-align:center;
+  margin-top:8px;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<h1>Ice Cream Shop</h1>
+
+<div class="stats">
+<div>💰 $<span id="money">0</span></div>
+<div>⭐ <span id="rating">5</span></div>
+</div>
+
+<div class="customer" id="customer">
+  <div class="head"></div>
+  <div class="body"></div>
+</div>
+
+<div class="speech" id="speech">Hi!</div>
+
+<div class="order" id="orderText"></div>
+
+<div class="timerBar">
+<div class="timerFill" id="timerFill"></div>
+</div>
+
+<div class="cup" id="cup">
+<div class="cone"></div>
+</div>
+
+<div class="menu" id="menu"></div>
+
+<button class="cashBtn" id="chargeBtn" disabled onclick="checkout()">💳 Charge Customer</button>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+const flavors=[
+{icon:"🍓",color:"#ff8fa3"},
+{icon:"🍫",color:"#7b3f00"},
+{icon:"🍦",color:"#fff2cc"},
+{icon:"🍵",color:"#a8d5ba"},
+{icon:"🫐",color:"#6a5acd"},
+{icon:"🥭",color:"#ffb347"}
+];
+
+let currentOrder=[];
+let playerScoops=[];
+let money=0;
+let rating=5;
+let timer;
+let wait=100;
+let gameState="idle";
+
+function renderMenu(){
+  flavors.forEach((f,i)=>{
+    let btn=document.createElement("button");
+    btn.innerText=f.icon;
+    btn.onclick=()=>addScoop(i);
+    document.getElementById("menu").appendChild(btn);
+  });
+}
+
+function newCustomer(){
+  gameState="serving";
+  playerScoops=[];
+  document.getElementById("cup").innerHTML='<div class="cone"></div>';
+  document.getElementById("chargeBtn").disabled=true;
+  document.getElementById("customer").style.left="20px";
+
+  currentOrder=[];
+  let count=Math.floor(Math.random()*3)+1;
+  for(let i=0;i<count;i++){
+    currentOrder.push(Math.floor(Math.random()*flavors.length));
+  }
+
+  document.getElementById("orderText").innerText=
+  "Order: "+currentOrder.map(i=>flavors[i].icon).join(" ");
+
+  document.getElementById("speech").innerText="Can I get this please?";
+  startTimer();
+}
+
+function addScoop(index){
+  if(gameState!=="serving") return;
+  if(playerScoops.length>=5) return;
+
+  playerScoops.push(index);
+
+  let scoop=document.createElement("div");
+  scoop.className="scoop";
+  scoop.style.background=flavors[index].color;
+  scoop.style.bottom=(120+(playerScoops.length*40))+"px";
+  document.getElementById("cup").appendChild(scoop);
+
+  if(playerScoops.length===currentOrder.length){
+    document.getElementById("chargeBtn").disabled=false;
+  }
+}
+
+function ordersMatch(){
+  if(playerScoops.length!==currentOrder.length) return false;
+  for(let i=0;i<currentOrder.length;i++){
+    if(playerScoops[i]!==currentOrder[i]) return false;
+  }
+  return true;
+}
+
+function checkout(){
+  if(gameState!=="serving") return;
+  clearInterval(timer);
+  gameState="checkout";
+
+  if(ordersMatch()){
+    let earned=currentOrder.length*12;
+    money+=earned;
+    document.getElementById("money").innerText=money;
+    document.getElementById("speech").innerText="Thank you!";
+    document.getElementById("message").innerText="+$"+earned;
+  }else{
+    rating=Math.max(1,rating-1);
+    document.getElementById("rating").innerText=rating;
+    document.getElementById("speech").innerText="This isn't right...";
+  }
+
+  document.getElementById("customer").style.left="-120px";
+  setTimeout(newCustomer,1800);
+}
+
+function startTimer(){
+  wait=100;
+  document.getElementById("timerFill").style.width="100%";
+
+  timer=setInterval(()=>{
+    wait--;
+    document.getElementById("timerFill").style.width=wait+"%";
+    if(wait<=0){
+      clearInterval(timer);
+      rating=Math.max(1,rating-1);
+      document.getElementById("rating").innerText=rating;
+      document.getElementById("speech").innerText="I'm leaving!";
+      document.getElementById("customer").style.left="-120px";
+      setTimeout(newCustomer,1800);
+    }
+  },100);
+}
+
+renderMenu();
+newCustomer();
+</script>
+
+</body>
+</html>
